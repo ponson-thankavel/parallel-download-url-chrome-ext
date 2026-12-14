@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --card: #fff; --fg: #1d2330; --muted: #677084; --line: #dfe3ea;
+  --accent: #2f6fec; --accent-fg: #fff; --ok: #1f9d55; --err: #c93636; --track: #e8ebf0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181d; --card: #1e2229; --fg: #e6e9ef; --muted: #99a1b0; --line: #2e343e;
+    --accent: #5b8ff9; --ok: #3ccf7d; --err: #ef6b6b; --track: #2a2f38;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+label.choice { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 14px; }
+input[type=url], input[type=text], input[type=number] {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 7px; background: transparent; color: inherit; font: inherit; font-weight: 400;
+}
+input[type=number] { width: 90px; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: flex; gap: 12px; align-items: flex-end; }
+.grow { flex: 1; }
+.between { justify-content: space-between; align-items: center; }
+.indent { margin-left: 26px; }
+.hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+p.hint { margin: 4px 0 10px; }
+button { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+button.danger { color: var(--err); }
+button.link { border: none; background: none; color: var(--accent); padding: 0; }
+button:disabled { opacity: .5; cursor: default; }
+.error { color: var(--err); margin: 8px 0 0; }
+
+#jobs { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.job { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.job .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.job .name { font-weight: 600; overflow-wrap: anywhere; }
+.job .actions { display: flex; gap: 6px; flex-shrink: 0; }
+.job .actions button { padding: 4px 10px; font-size: 13px; }
+.bar { display: flex; gap: 2px; height: 10px; margin: 12px 0 8px; border-radius: 5px; overflow: hidden; }
+.seg { position: relative; background: var(--track); min-width: 2px; }
+.seg i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); transition: width .4s; }
+.job[data-state=done] .seg i { background: var(--ok); }
+.job[data-state=error] .seg i { background: var(--err); }
+.job[data-state=paused] .seg i { background: var(--muted); }
+.bar.indeterminate { background: linear-gradient(90deg, var(--track) 0, var(--accent) 50%, var(--track) 100%) 0 0 / 200% 100%; animation: slide 1.2s linear infinite; }
+.bar.indeterminate .seg { background: transparent; }
+@keyframes slide { to { background-position: -200% 0; } }
+.meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.meta .status { color: var(--muted); overflow-wrap: anywhere; }
+.job[data-state=error] .status { color: var(--err); }
+.stats { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job .url { font-size: 12px; color: var(--muted); margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.conn button { width: 26px; height: 24px; padding: 0; line-height: 1; }
+.conn output { min-width: 20px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.conn[hidden] { display: none; }

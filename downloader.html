@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Parallel Downloader</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Parallel Downloader</h1>
+    <button id="openSettings" class="link" type="button">Settings</button>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <label>URL
+      <input id="url" type="url" required placeholder="https://example.com/document.pdf">
+    </label>
+    <div class="row">
+      <label class="grow">File name <span class="hint">(optional, taken from the server or URL if empty)</span>
+        <input id="filename" type="text">
+      </label>
+      <label>Connections
+        <input id="pieces" type="number" min="1" max="16">
+      </label>
+    </div>
+    <div class="row between">
+      <span class="hint">Saving to: <span id="dest"></span> · <button id="changeDest" class="link" type="button">change</button></span>
+      <button id="start" class="primary" type="submit">Start download</button>
+    </div>
+    <p id="formError" class="error" hidden></p>
+  </form>
+
+  <section id="jobs"></section>
+</main>
+
+<template id="jobTpl">
+  <article class="job">
+    <div class="top">
+      <div class="name"></div>
+      <div class="actions">
+        <button type="button" data-act="pause">Pause</button>
+        <button type="button" data-act="resume">Resume</button>
+        <button type="button" data-act="stop" class="danger" title="Cancel and delete the partial file">Stop</button>
+        <button type="button" data-act="show">Show in folder</button>
+        <button type="button" data-act="remove">Remove</button>
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="meta"><span class="status"></span><span class="stats"></span></div>
+    <div class="conn">
+      <span class="hint">Connections</span>
+      <button type="button" data-act="less" aria-label="Fewer connections">−</button>
+      <output class="connN"></output>
+      <button type="button" data-act="more" aria-label="More connections">+</button>
+      <span class="connNote hint"></span>
+    </div>
+    <div class="url"></div>
+  </article>
+</template>
+
+<script type="module" src="downloader.js"></script>
+</body>
+</html>

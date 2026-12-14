@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Parallel Downloader settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main>
+  <header><h1>Settings</h1><span id="saved" class="hint"></span></header>
+
+  <section class="card">
+    <h2>Save location</h2>
+    <label class="choice"><input type="radio" name="mode" value="downloads"> Chrome's Downloads folder</label>
+    <label class="indent">Subfolder <span class="hint">(optional, inside Downloads)</span>
+      <input id="subfolder" type="text" placeholder="e.g. Parallel">
+    </label>
+    <label class="choice"><input type="radio" name="mode" value="folder"> A folder I choose</label>
+    <div class="indent row between">
+      <span id="folderName" class="hint">No folder chosen</span>
+      <button id="pick" type="button">Choose folder…</button>
+    </div>
+    <p class="hint indent">Chrome shows only the folder's name, not its full path. It may ask you to allow access
+      again after Chrome restarts. Some folders, such as your home folder, can't be chosen.</p>
+  </section>
+
+  <section class="card">
+    <h2>Downloads</h2>
+    <label>Default number of connections per download
+      <input id="pieces" type="number" min="1" max="16">
+    </label>
+    <p class="hint">Over HTTP/1.1 Chrome opens at most 6 connections to one server, so more than 6
+      rarely helps. You can also change the number for each download while it runs.</p>
+  </section>
+
+  <section class="card">
+    <h2>Site access</h2>
+    <label class="choice"><input id="allSites" type="checkbox"> Allow downloads from any site without asking each time</label>
+    <p class="hint">When this is off, the extension asks for access to each site the first time you download from it.
+      Turn it on if downloads fail because a link redirects to another site (common with file hosts and CDNs).</p>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>
